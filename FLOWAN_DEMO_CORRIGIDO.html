@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FLOWAN - Demo Corrigido</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #0f0f1c, #1f1f3c);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        #gameArea {
+            width: 300px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            border: 2px solid #ffffff30;
+            position: relative;
+            overflow: hidden;
+        }
+        .drop {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #00ffff;
+            position: absolute;
+            left: 140px;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1em;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌌 FLOWAN – Demo Corrigido</h1>
+    <p>Toque a gota para entrar no flow!</p>
+    <div id="gameArea"></div>
+
+    <script>
+        const gameArea = document.getElementById("gameArea");
+
+        function createDrop() {
+            const drop = document.createElement("div");
+            drop.className = "drop";
+            drop.style.top = "0px";
+
+            let position = 0;
+            let speed = 2;
+
+            function move() {
+                position += speed;
+                drop.style.top = position + "px";
+
+                if (position < gameArea.clientHeight - 20) {
+                    requestAnimationFrame(move);
+                } else {
+                    gameArea.removeChild(drop);
+                    setTimeout(createDrop, 1000);
+                }
+            }
+
+            drop.addEventListener("click", () => {
+                drop.style.backgroundColor = "#ffff00";
+                gameArea.removeChild(drop);
+                setTimeout(createDrop, 500);
+            });
+
+            gameArea.appendChild(drop);
+            requestAnimationFrame(move);
+        }
+
+        // Start the game
+        createDrop();
+    </script>
+</body>
+</html>
